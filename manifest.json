@@ -1,0 +1,152 @@
+{
+  "name": "mobilerun-bridge",
+  "version": "1.0.0",
+  "description": "Control Android devices and AVDs via Mobilerun AI agent framework",
+  "author": "kuz4n",
+  "icon": "smartphone",
+  "homepage": "https://github.com/droidrun/mobilerun",
+  "displayName": "Mobilerun Bridge",
+  "tools": [
+    {
+      "type": "mobilerun-execute",
+      "entryPoint": "./mobilerun-execute.js",
+      "schema": {
+        "title": "Mobilerun Execute",
+        "category": "action",
+        "type": "mobilerun-execute",
+        "icon": "smartphone",
+        "description": "Send a natural language command to the Mobilerun agent to control your Android device",
+        "parameters": {
+          "goal": {
+            "type": "string",
+            "description": "Natural language command (e.g. 'Open Chrome and search for AI news')",
+            "required": true
+          },
+          "device_serial": {
+            "type": "string",
+            "description": "Device serial (e.g. 'emulator-5554'). Auto-detects if blank.",
+            "required": false
+          },
+          "reasoning": {
+            "type": "boolean",
+            "description": "Enable reasoning mode for complex multi-step tasks",
+            "required": false,
+            "default": false
+          }
+        },
+        "outputs": {
+          "success": { "type": "boolean" },
+          "result": { "type": "string" },
+          "screenshot": { "type": "string" }
+        }
+      }
+    },
+    {
+      "type": "mobilerun-driver",
+      "entryPoint": "./mobilerun-driver.js",
+      "schema": {
+        "title": "Mobilerun Driver",
+        "category": "action",
+        "type": "mobilerun-driver",
+        "icon": "gamepad-2",
+        "description": "Low-level Android device control: tap, swipe, type, screenshot, press buttons",
+        "parameters": {
+          "action": {
+            "type": "string",
+            "description": "Action to perform",
+            "required": true,
+            "enum": ["tap", "swipe", "input_text", "screenshot", "press_button", "start_app", "get_ui"]
+          },
+          "device_serial": {
+            "type": "string",
+            "description": "Device serial. Auto-detects if blank.",
+            "required": false
+          },
+          "x": { "type": "number", "description": "X coordinate (for tap, swipe start)" },
+          "y": { "type": "number", "description": "Y coordinate (for tap, swipe start)" },
+          "x2": { "type": "number", "description": "End X (for swipe)" },
+          "y2": { "type": "number", "description": "End Y (for swipe)" },
+          "duration_ms": { "type": "number", "description": "Swipe duration in ms (default 300)" },
+          "text": { "type": "string", "description": "Text to type (for input_text)" },
+          "button": {
+            "type": "string",
+            "description": "Button name (for press_button): back, home, enter, volume_up, volume_down, power",
+            "enum": ["back", "home", "enter", "volume_up", "volume_down", "power"]
+          },
+          "package_name": { "type": "string", "description": "App package to launch (for start_app)" }
+        },
+        "outputs": {
+          "success": { "type": "boolean" },
+          "result": { "type": "string" },
+          "screenshot": { "type": "string" },
+          "ui_elements": { "type": "string" }
+        }
+      }
+    },
+    {
+      "type": "mobilerun-cli",
+      "entryPoint": "./mobilerun-cli.js",
+      "schema": {
+        "title": "Mobilerun CLI",
+        "category": "action",
+        "type": "mobilerun-cli",
+        "icon": "terminal",
+        "description": "Run raw Mobilerun CLI commands for scripting and advanced workflows",
+        "parameters": {
+          "command": {
+            "type": "string",
+            "description": "Full mobilerun command (e.g. 'run \"open settings\" --serial emulator-5554')",
+            "required": true
+          }
+        },
+        "outputs": {
+          "success": { "type": "boolean" },
+          "stdout": { "type": "string" },
+          "stderr": { "type": "string" }
+        }
+      }
+    },
+    {
+      "type": "mobilerun-device",
+      "entryPoint": "./mobilerun-device.js",
+      "schema": {
+        "title": "Mobilerun Device",
+        "category": "action",
+        "type": "mobilerun-device",
+        "icon": "monitor-smartphone",
+        "description": "Device management: list connected devices, create AVDs, check status",
+        "parameters": {
+          "action": {
+            "type": "string",
+            "description": "Device action",
+            "required": true,
+            "enum": ["list_devices", "create_avd", "connect", "disconnect", "status"]
+          },
+          "device_serial": {
+            "type": "string",
+            "description": "Target device serial (for connect/disconnect/status)"
+          },
+          "avd_name": {
+            "type": "string",
+            "description": "AVD name (for create_avd)"
+          },
+          "avd_image": {
+            "type": "string",
+            "description": "System image (for create_avd, e.g. 'system-images;android-34;google_apis;x86_64')",
+            "default": "system-images;android-34;google_apis;x86_64"
+          },
+          "avd_device": {
+            "type": "string",
+            "description": "Device profile (for create_avd, e.g. 'pixel_7')",
+            "default": "pixel_7"
+          }
+        },
+        "outputs": {
+          "success": { "type": "boolean" },
+          "result": { "type": "string" },
+          "devices": { "type": "string" }
+        }
+      }
+    }
+  ]
+}

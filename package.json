@@ -1,0 +1,7 @@
+{
+  "name": "mobilerun-bridge",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AGNT plugin — Mobilerun Android device control",
+  "dependencies": {}
+}
